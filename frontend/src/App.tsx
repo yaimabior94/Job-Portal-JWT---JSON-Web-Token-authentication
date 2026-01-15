@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './pages/Login';
@@ -8,7 +7,8 @@ import JobDetail from './pages/JobDetail';
 import Dashboard from './pages/Dashboard';
 import Navbar from './components/Navbar';
 
-const ProtectedRoute = ({ children, role }: { children: JSX.Element, role?: 'admin' | 'member' }) => {
+const ProtectedRoute = ({ children, role }: { children: React.JSX.Element, role?: 'admin' | 'member' }) => {
+
   const { user, isAuthenticated } = useAuth();
 
   if (!isAuthenticated) return <Navigate to="/login" />;
@@ -21,9 +21,10 @@ const App = () => {
   return (
     <Router>
       <AuthProvider>
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-[#020617]">
+          <div className="bg-gradient-mesh"></div>
           <Navbar />
-          <div className="container mx-auto px-4 py-8">
+          <div className="pt-32 pb-16">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
@@ -45,5 +46,6 @@ const App = () => {
     </Router>
   );
 };
+
 
 export default App;

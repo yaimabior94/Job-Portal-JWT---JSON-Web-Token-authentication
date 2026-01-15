@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -12,31 +11,41 @@ const Navbar = () => {
     };
 
     return (
-        <nav className="bg-white shadow">
-            <div className="container mx-auto px-4">
-                <div className="flex justify-between h-16">
-                    <div className="flex items-center">
-                        <Link to="/" className="text-xl font-bold text-blue-600">JobPortal</Link>
-                        <div className="ml-10 space-x-4">
-                            <Link to="/" className="text-gray-700 hover:text-blue-600">Jobs</Link>
-                            {isAuthenticated && (
-                                <Link to="/dashboard" className="text-gray-700 hover:text-blue-600">Dashboard</Link>
-                            )}
-                        </div>
-                    </div>
-                    <div className="flex items-center space-x-4">
-                        {isAuthenticated ? (
-                            <>
-                                <span className="text-gray-500">Hi, {user?.role}</span>
-                                <button onClick={handleLogout} className="text-gray-700 hover:text-red-600">Logout</button>
-                            </>
-                        ) : (
-                            <>
-                                <Link to="/login" className="text-gray-700 hover:text-blue-600">Login</Link>
-                                <Link to="/register" className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Register</Link>
-                            </>
+        <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-[1000] w-[95%] max-w-[1200px]">
+            <div className="glass-panel px-8 py-4 flex items-center justify-between border-white/5 shadow-2xl">
+                <div className="flex items-center gap-12">
+                    <Link to="/" className="text-2xl font-black tracking-tighter no-underline bg-gradient-to-r from-indigo-400 via-purple-500 to-rose-400 bg-clip-text text-transparent hover:scale-105 transition-transform active:scale-95">
+                        JobPortal
+                    </Link>
+                    <div className="hidden md:flex items-center gap-8">
+                        <Link to="/" className="text-sm font-bold tracking-wide text-slate-400 hover:text-white transition-colors no-underline uppercase">Browse Jobs</Link>
+                        {isAuthenticated && (
+                            <Link to="/dashboard" className="text-sm font-bold tracking-wide text-slate-400 hover:text-white transition-colors no-underline uppercase">Dashboard</Link>
                         )}
                     </div>
+                </div>
+
+                <div className="flex items-center gap-6">
+                    {isAuthenticated ? (
+                        <div className="flex items-center gap-6">
+                            <span className="text-sm text-slate-400">
+                                <span className="opacity-60">Role: </span>
+                                <strong className="text-indigo-400 font-semibold uppercase tracking-wider">{user?.role}</strong>
+                            </span>
+                            <button onClick={handleLogout} className="btn-premium btn-premium-outline px-6 py-2 text-sm text-rose-400 hover:bg-rose-500/10 border-rose-500/20">
+                                Logout
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="flex items-center gap-4">
+                            <Link to="/login" className="btn-premium btn-premium-outline px-6 py-2 text-sm">
+                                Sign In
+                            </Link>
+                            <Link to="/register" className="btn-premium btn-premium-primary px-6 py-2 text-sm">
+                                Join Now
+                            </Link>
+                        </div>
+                    )}
                 </div>
             </div>
         </nav>
@@ -44,3 +53,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+

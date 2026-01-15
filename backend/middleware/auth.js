@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 
-const SECRET_KEY = 'your_secret_key'; // In production, use environment variable
+const SECRET_KEY = process.env.SECRET_KEY || 'your_secret_key';
 
 export const verifyToken = (req, res, next) => {
     const token = req.headers['authorization']?.split(' ')[1];

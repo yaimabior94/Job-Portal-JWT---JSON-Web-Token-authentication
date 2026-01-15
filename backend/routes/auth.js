@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 import db from '../db.js';
 
 const router = express.Router();
-const SECRET_KEY = 'your_secret_key';
+const SECRET_KEY = process.env.SECRET_KEY || 'your_secret_key';
 
 // Register
 router.post('/register', async (req, res) => {

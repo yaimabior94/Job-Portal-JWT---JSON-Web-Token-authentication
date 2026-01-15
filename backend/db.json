@@ -1,5 +1,66 @@
 {
-    "users": [],
-    "vacancies": [],
-    "applications": []
+  "users": [
+    {
+      "id": "b783f809-2402-49bf-bd0e-9894fdc98315",
+      "username": "yai mabior",
+      "password": "$2b$10$4EnuQk8FHixI51wWxXKixOoGX9IAYciEWs4FWQ8G/a5clAjaWP3yG",
+      "role": "admin"
+    },
+    {
+      "id": "e10fc487-68b2-4bbc-9147-c23a228ce2fb",
+      "username": "deng ayuen",
+      "password": "$2b$10$Lr8MU2GrsqN/IxZpv9pInOfQiyetK2Q8XwB159TSMM7E.7/cNOZx.",
+      "role": "member"
+    },
+    {
+      "id": "7b127bf2-fe43-4dc3-b1ad-a67e1e80839e",
+      "username": "testuser@example.com",
+      "password": "$2b$10$NVvlw/XnVQPApvyNwCCqZOtRJc90pfcxkvSE8tp8KBffwlINcNFu6",
+      "role": "member"
+    },
+    {
+      "id": "40b9de96-4d58-4fad-98e7-e4274e4dd5fb",
+      "username": "testuser2@example.com",
+      "password": "$2b$10$i4hFtUhyhvg3Xj0PFAV94..Hc/A6oAXS12C8xpiuiXMAC4NUxqI76",
+      "role": "admin"
+    },
+    {
+      "id": "5e2f81f4-bf15-41f7-8e85-555aacc49169",
+      "username": "kuda",
+      "password": "$2b$10$fIIirkx27v/bEhQl2r/gUOkeFnL/kUIkZyUboxlz50teRPDiLVSvi",
+      "role": "admin"
+    }
+  ],
+  "vacancies": [
+    {
+      "id": "8dd0a4ad-b0cb-48a5-a2dd-e06e16633cfe",
+      "title": "backend developer engineer",
+      "company": "blackwood solutiions security company",
+      "description": ".......",
+      "location": "juba, south sudan",
+      "type": "Contract",
+      "salary": "$3000-$4500",
+      "postedAt": "2026-01-15T16:50:02.453Z"
+    },
+    {
+      "id": "56b46bb6-2a09-428b-b0f5-33febf49f4cd",
+      "title": "senior cloud architect",
+      "company": "GPOC ",
+      "description": "Candidate with work experience of at least 3 years!",
+      "location": "remote,juba",
+      "type": "Part-time",
+      "salary": "$140-$150",
+      "postedAt": "2026-01-15T18:08:36.078Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "59465c26-7428-4afd-8b0f-e1dd34463924",
+      "jobId": "8dd0a4ad-b0cb-48a5-a2dd-e06e16633cfe",
+      "userId": "e10fc487-68b2-4bbc-9147-c23a228ce2fb",
+      "coverLetter": "interested ",
+      "status": "pending",
+      "appliedAt": "2026-01-15T16:51:22.752Z"
+    }
+  ]
 }
